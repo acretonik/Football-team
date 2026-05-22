@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "api: debug prerequisites",
+      "program": "${env:USERPROFILE}\\.dotnet\\dotnet.exe",
+      "args": [
+        "${workspaceFolder:api}\\bin\\Debug\\net10.0\\api.dll"
+      ],
+      "cwd": "${workspaceFolder:api}",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5187"
+      },
+      "console": "internalConsole",
+      "stopAtEntry": false,
+      "justMyCode": true,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(http://\\S+)"
+      }
+    },
+    {
+      "name": "Debug Frontend",
+      "type": "pwa-msedge",
+      "request": "launch",
+      "preLaunchTask": "frontend: dev",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder:frontend}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug Todo App",
+      "configurations": [
+        "Debug API",
+        "Debug Frontend"
+      ]
+    }
+  ]
+}
